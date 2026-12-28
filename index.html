@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIPosyandu - Sistem Informasi &amp; Database Posyandu</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+    crossorigin="anonymous"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css"
+  >
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: #1f2937;
+      background-color: #ffffff;
+    }
+
+    .custom-navbar {
+      background-color: #0b3d2e;
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+    }
+
+    .brand-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: rgba(25, 135, 84, 0.25);
+      color: #4dd4ac;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .custom-navbar .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .custom-navbar .nav-link:hover,
+    .custom-navbar .nav-link.active {
+      color: #4dd4ac;
+    }
+
+    .btn-cta {
+      background-color: #198754;
+      border-color: #198754;
+      color: #ffffff;
+      border-radius: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cta:hover,
+    .btn-cta:focus {
+      background-color: #146c43;
+      border-color: #146c43;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 88vh;
+      background-image: url("hero-posyandu.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(6, 36, 27, 0.92) 0%,
+        rgba(11, 61, 46, 0.78) 55%,
+        rgba(11, 61, 46, 0.45) 100%
+      );
+      z-index: 1;
+    }
+
+    .z-2 {
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      color: #4dd4ac;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow {
+      color: #198754;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .section-header-box {
+      max-width: 650px;
+    }
+
+    .section-soft-bg {
+      background-color: #f4f7f5;
+    }
+
+    .about-img {
+      height: 380px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .entity-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .entity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 1rem 2rem rgba(11, 61, 46, 0.12) !important;
+    }
+
+    .entity-card-img {
+      height: 195px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .bg-success-soft {
+      background-color: rgba(25, 135, 84, 0.14);
+    }
+
+    .bg-info-soft {
+      background-color: rgba(13, 148, 136, 0.14);
+    }
+
+    .text-info-teal {
+      color: #0f766e;
+    }
+
+    .bg-warning-soft {
+      background-color: rgba(245, 158, 11, 0.16);
+    }
+
+    .text-warning-dark {
+      color: #b45309;
+    }
+
+    .gallery-img {
+      height: 210px;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card .card-body {
+      position: relative;
+      z-index: 1;
+      background-color: #ffffff;
+    }
+
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.04);
+    }
+
+    .shadow-xs {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: #198754;
+      box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.2);
+    }
+
+    .alert-success-custom {
+      background-color: #d1e7dd;
+      border: 1px solid #badbcc;
+      color: #0f5132;
+      border-radius: 0.75rem;
+    }
+
+    #entityDetailModal .modal-content {
+      background-color: #ffffff;
+    }
+
+    .custom-footer {
+      background-color: #0b3d2e;
+    }
+
+    .border-white-10 {
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.72);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #4dd4ac;
+    }
+
+    .social-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-circle:hover {
+      background-color: #198754;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .judul-form {
+      color: #198754;
+      font-weight: 700;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top custom-navbar shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
+        <span class="brand-icon-box me-2">
+          <i class="bi bi-heart-pulse-fill"></i>
+        </span>
+        <span>SIPosyandu</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#entities">Unit</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#gallery">Gallery</a>
+          </li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <a class="btn btn-cta px-3 py-2 fw-semibold" href="#simulasi">Input Data</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero-section d-flex align-items-center">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative z-2 py-5">
+      <div class="row">
+        <div class="col-lg-8 col-xl-7">
+          <span class="hero-eyebrow d-inline-block mb-3">
+            SISTEM INFORMASI POSYANDU TERPADU
+          </span>
+          <h1 class="display-3 fw-bold text-white mb-3 lh-sm">
+            Digitalisasi Data<br>Posyandu Indonesia
+          </h1>
+          <p class="lead text-white-50 mb-0 fs-5">
+            Rancangan sistem basis data relasional terstruktur untuk mengelola data orang tua,
+            balita, kader, petugas kesehatan, pemeriksaan tumbuh kembang, dan pemberian imunisasi.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="about-image-wrapper">
+            <div
+              class="rounded-4 shadow-lg w-100 about-img"
+              style="background-image: url('about-posyandu.jpg');"
+              role="img"
+              aria-label="Kader Posyandu mencatat pemeriksaan balita secara digital"
+            ></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <h2 class="display-6 fw-bold text-dark mt-2 mb-3">
+            Mengenal Lebih Dekat Sistem Informasi Posyandu
+          </h2>
+          <p class="text-muted mb-3">
+            Posyandu (Pos Pelayanan Terpadu) adalah wadah pelayanan kesehatan berbasis masyarakat
+            yang dikelola oleh kader bersama petugas kesehatan untuk memudahkan masyarakat memperoleh
+            layanan kesehatan dasar, khususnya bagi ibu dan balita.
+          </p>
+          <p class="text-muted mb-0">
+            Manfaat utama Posyandu adalah memantau tumbuh kembang balita secara rutin, mendeteksi
+            risiko gangguan gizi sejak dini, memberikan layanan imunisasi dasar, serta menjadi sarana
+            edukasi kesehatan keluarga agar kesehatan ibu dan anak tetap terjaga dengan baik.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="entities" class="py-5 section-soft-bg">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 section-header-box">
+        <h2 class="display-6 fw-bold text-dark mt-2">Tabel Sistem Posyandu</h2>
+        <p class="text-muted">
+          data SIPosyandu yang membantu mengelola informasi terkait orang tua, balita, kader, petugas kesehatan, pemeriksaan, dan imunisasi secara efisien dan terstruktur.
+        </p>
+      </div>
+
+      <div class="row g-3 mb-4 align-items-center">
+        <div class="col-md-6">
+          <div class="input-group input-group-lg shadow-xs">
+            <span class="input-group-text bg-white border-end-0 text-muted">
+              <i class="bi bi-search"></i>
+            </span>
+            <input
+              type="text"
+              id="searchInput"
+              class="form-control border-start-0 ps-0"
+              placeholder="Cari nama entitas atau atribut..."
+              aria-label="Cari nama entitas atau atribut"
+            >
+          </div>
+        </div>
+        <div class="col-md-6">
+          <select id="categoryFilter" class="form-select form-select-lg shadow-xs" aria-label="Filter kategori entitas">
+            <option value="all">Semua Kategori</option>
+            <option value="Data Master">Data Master</option>  
+            <option value="Referensi Medis">Referensi Medis</option>
+            <option value="Transaksi Layanan">Transaksi Layanan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-4" id="entityCardsContainer"></div>
+
+      <div id="emptyState" class="text-center py-5 d-none">
+        <i class="bi bi-database-x display-4 text-muted"></i>
+        <h5 class="mt-3 fw-bold">Entitas tidak ditemukan</h5>
+        <p class="text-muted">Coba gunakan kata kunci pencarian atau kategori lain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5 section-header-box">
+        <span class="section-eyebrow">GALERI SISTEM</span>
+        <h2 class="display-6 fw-bold text-dark mt-2">Dokumentasi Layanan</h2>
+        <p class="text-muted">
+          Visualisasi alur pelayanan Posyandu mulai dari pemeriksaan balita, imunisasi, hingga
+          pengelolaan data relasional.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden gallery-card h-100">
+            <div
+              class="gallery-img"
+              style="background-image: url('gallery-imunisasi.jpg');"
+              role="img"
+              aria-label="Pelayanan Imunisasi Balita Posyandu"
+            ></div>
+            <div class="card-body">
+              <span class="badge bg-success-soft text-success mb-2">Imunisasi</span>
+              <h5 class="card-title fw-bold mb-1">Pemberian Imunisasi</h5>
+              <p class="card-text text-muted small">
+                Pencatatan vaksin BCG, Polio, dan DPT terhubung langsung ke tabel pemeriksaan.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden gallery-card h-100">
+            <div
+              class="gallery-img"
+              style="background-image: url('gallery-pemeriksaan.jpg');"
+              role="img"
+              aria-label="Pemeriksaan Berat Badan dan Tinggi Badan Balita"
+            ></div>
+            <div class="card-body">
+              <span class="badge bg-info-soft text-info-teal mb-2">Pemeriksaan</span>
+              <h5 class="card-title fw-bold mb-1">Pemantauan Tumbuh Kembang</h5>
+              <p class="card-text text-muted small">
+                Rekam berat badan, tinggi badan, dan lingkar kepala secara berkala tiap bulan.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-4 overflow-hidden gallery-card h-100">
+            <div
+              class="gallery-img"
+              style="background-image: url('gallery-pendataan.jpg');"
+              role="img"
+              aria-label="Kader Posyandu mencatat data orang tua dan balita"
+            ></div>
+            <div class="card-body">
+              <span class="badge bg-warning-soft text-warning-dark mb-2">Pendataan</span>
+              <h5 class="card-title fw-bold mb-1">Pencatatan Data Posyandu</h5>
+              <p class="card-text text-muted small">
+                Pendataan identitas orang tua, balita, dan riwayat kunjungan oleh kader secara terstruktur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulasi" class="py-5 section-soft-bg">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-4 section-header-box">
+        <span class="section-eyebrow">INPUT DATA</span>
+        <h2 class="display-6 fw-bold text-dark mt-2">Formulir Pendaftaran Posyandu</h2>
+        <p class="text-muted">
+          Masukkan data
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+          <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+            <form id="simulasiForm" novalidate>
+              <div class="row g-3">
+                <h5 class="judul-form">1. Orang Tua</h5>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Nama Orang Tua</label>
+                  <input type="text" name="nama_orang_tua" class="form-control" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">NIK (16 angka)</label>
+                  <input type="text" name="nik" class="form-control" pattern="[0-9]{16}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">No. Telepon</label>
+                  <input type="text" name="no_telpon" class="form-control" pattern="08[0-9]{8,11}" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label fw-semibold">Alamat</label>
+                  <input type="text" name="alamat" class="form-control" required>
+                </div>
+
+                <h5 class="judul-form">2. Balita</h5>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Nama Balita</label>
+                  <input type="text" name="nama_balita" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Tanggal Lahir</label>
+                  <input type="date" name="tanggal_lahir" class="form-control" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Jenis Kelamin</label>
+                  <select name="jenis_kelamin" class="form-select" required>
+                    <option value="">Pilih</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                  </select>
+                </div>
+
+                <h5 class="judul-form">3. Pemeriksaan</h5>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Berat Badan (kg)</label>
+                  <input type="number" name="berat_badan" class="form-control" step="0.1" min="1" max="40" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Tinggi Badan (cm)</label>
+                  <input type="number" name="tinggi_badan" class="form-control" step="0.1" min="30" max="130" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Lingkar Kepala (cm)</label>
+                  <input type="number" name="lingkar_kepala" class="form-control" step="0.1" min="25" max="60" required>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Petugas Kesehatan</label>
+                  <select name="id_petugas" class="form-select" required>
+                    <option value="1">Sari</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Kader</label>
+                  <select name="id_kader" class="form-select" required>
+                    <option value="1">Andi</option>
+                    <option value="2">Rina</option>
+                  </select>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Catatan</label>
+                  <input type="text" name="catatan" class="form-control">
+                </div>
+
+                <h5 class="judul-form">4. Pemberian Imunisasi (opsional)</h5>
+                <div class="col-md-4">
+                  <label class="form-label fw-semibold">Imunisasi</label>
+                  <select name="imunisasi" class="form-select"></select>
+                </div>
+                <div class="col-md-8">
+                  <label class="form-label fw-semibold">Keterangan</label>
+                  <input type="text" name="keterangan" class="form-control">
+                </div>
+
+                <div class="col-12 form-check ms-2">
+                  <input type="checkbox" id="setuju" class="form-check-input" required>
+                  <label class="form-check-label" for="setuju">Saya menyetujui data yang dikirimkan.</label>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-cta btn-lg w-100 fw-semibold">
+                    <i class="bi bi-send-fill me-2"></i>Kirim Data
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="hasilSimulasi" class="alert alert-success-custom mt-4 mb-0 d-none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div
+    class="modal fade"
+    id="entityDetailModal"
+    tabindex="-1"
+    aria-labelledby="entityModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 shadow-lg">
+        <div class="modal-header border-bottom-0 pb-0 px-4 pt-4">
+          <div>
+            <span id="modalBadge" class="badge mb-2">Kategori</span>
+            <h4 class="modal-title fw-bold" id="entityModalTitle">Nama Entitas</h4>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body px-4 py-3">
+          <p id="modalDescription" class="text-muted mb-3"></p>
+
+          <h6 class="fw-bold text-dark mb-2">
+            <i class="bi bi-table text-success me-1"></i> Record Data
+          </h6>
+          <div class="table-responsive mb-0">
+            <table class="table table-sm table-striped align-middle mb-0 small">
+              <thead class="table-dark" id="modalSampleHead"></thead>
+              <tbody id="modalSampleBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer border-top-0 px-4 pb-4 pt-2">
+          <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">
+            Tutup
+          </button>
+          <button type="button" class="btn btn-cta px-4 fw-semibold" id="modalSimulateBtn">
+            Input Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="custom-footer text-white pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-white-10">
+        <div class="col-lg-5">
+          <h5 class="fw-bold d-flex align-items-center mb-3">
+            <i class="bi bi-heart-pulse-fill text-success me-2"></i>SIPosyandu
+          </h5>
+          <p class="text-white-50 small mb-0 pe-lg-5">
+            Sistem informasi pengelolaan data kesehatan ibu, balita, kader, petugas kesehatan,
+            pemeriksaan, dan imunisasi berbasis basis data relasional terstruktur.
+          </p>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <h6 class="fw-bold mb-3">Menu</h6>
+          <ul class="list-unstyled footer-links small">
+            <li class="mb-2"><a href="#home">Home</a></li>
+            <li class="mb-2"><a href="#about">About</a></li>
+            <li class="mb-2"><a href="#entities">Entitas</a></li>
+            <li class="mb-2"><a href="#gallery">Gallery</a></li>
+            <li><a href="#simulasi">Simulasi</a></li>
+          </ul>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <h6 class="fw-bold mb-3">Media Sosial</h6>
+          <div class="d-flex gap-2">
+            <a href="#simulasi" class="social-circle" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="#simulasi" class="social-circle" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a href="#simulasi" class="social-circle" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-4 small text-white-50">
+        &copy; 2026 Sistem Informasi Posyandu. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+    crossorigin="anonymous"
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
